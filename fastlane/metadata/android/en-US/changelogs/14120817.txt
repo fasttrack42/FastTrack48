@@ -1,0 +1,6 @@
+- Stage text now matches the dial from the first hour
+- Log entries can no longer be saved with an end in the future
+- The stage alert is cleared when the fast ends
+- Status bar icons are visible in the light theme
+- The date picker fits small screens
+- Small text fixes in the countdown and the log totals

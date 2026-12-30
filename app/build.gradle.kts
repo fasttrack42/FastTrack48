@@ -27,8 +27,8 @@ android {
 		// as code 0. `make tag` (scripts/release.sh) rewrites both lines in the commit the
 		// tag points to. The name is YY.MMDD.HH, the time elapsed since 2012-01-23
 		// (scripts/version.sh), not a calendar date; the code is the name without its dots.
-		versionCode = 14110116
-		versionName = "14.1101.16"
+		versionCode = 14120817
+		versionName = "14.1208.17"
 
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 	}
