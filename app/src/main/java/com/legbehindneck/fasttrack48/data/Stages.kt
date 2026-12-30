@@ -24,10 +24,30 @@ object Stages {
 	 * The one-line readout under the dial and in the ongoing notification. Its boundaries are
 	 * the journey's milestones ([FastingJourney]), so the readout, the countdown, the stage
 	 * alerts and the log never disagree about when a stage begins; "Ketones rising" is a step
-	 * inside fat burning.
+	 * inside fat burning. The first 12 h keep one title, but the text follows the dial's four
+	 * stages: the liver does not make its own glucose a minute after a meal.
 	 */
 	val stage = arrayOf(
-		Stage(hours = 0, title = R.string.stage_fasting_title, description = R.string.stage_fasting_description),
+		Stage(
+			hours = FastingJourney.stages[0].startHours,
+			title = R.string.stage_fasting_title,
+			description = R.string.stage_fasting_rise_description
+		),
+		Stage(
+			hours = FastingJourney.stages[1].startHours,
+			title = R.string.stage_fasting_title,
+			description = R.string.stage_fasting_fall_description
+		),
+		Stage(
+			hours = FastingJourney.stages[2].startHours,
+			title = R.string.stage_fasting_title,
+			description = R.string.stage_fasting_steady_description
+		),
+		Stage(
+			hours = FastingJourney.stages[3].startHours,
+			title = R.string.stage_fasting_title,
+			description = R.string.stage_fasting_description
+		),
 		Stage(
 			hours = FastingJourney.FAT_BURN.startHours,
 			title = R.string.stage_fat_burning_title,

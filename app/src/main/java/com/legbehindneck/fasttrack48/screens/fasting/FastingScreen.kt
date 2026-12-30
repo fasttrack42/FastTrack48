@@ -1016,7 +1016,7 @@ private fun buildShareCaption(
 	uiState: IFastingViewModel.FastingUiState,
 ): String {
 	val elapsed = uiState.elapsedTime ?: return context.getString(R.string.app_name)
-	val durationText = formatDuration(context, elapsed)
+	val durationText = formatDuration(context, elapsed, inPhrase = true)
 	val curPhase = Stages.getCurrentPhase(elapsed)
 	val energyStr = if (curPhase.fatBurning) {
 		context.getString(R.string.fasting_energy_mode_fat)
@@ -1186,7 +1186,7 @@ private fun MilestoneBlock(
 					text = stringResource(
 						R.string.milestone_in,
 						stringResource(next.label),
-						formatDuration(next.hours.hours - elapsed, showTotalHours),
+						formatDuration(next.hours.hours - elapsed, showTotalHours, inPhrase = true),
 					),
 					style = typography.milestone(),
 					color = ink,
@@ -1209,7 +1209,7 @@ private fun MilestoneBlock(
 					text = stringResource(
 						R.string.milestone_in,
 						stringResource(then.label),
-						formatDuration(then.hours.hours - elapsed, showTotalHours),
+						formatDuration(then.hours.hours - elapsed, showTotalHours, inPhrase = true),
 					),
 					style = typography.milestoneDetail(),
 					color = muted,
@@ -1222,7 +1222,7 @@ private fun MilestoneBlock(
 					text = stringResource(
 						R.string.milestone_for,
 						stringResource(last.label),
-						formatDuration(elapsed - last.hours.hours, showTotalHours),
+						formatDuration(elapsed - last.hours.hours, showTotalHours, inPhrase = true),
 					),
 					style = typography.milestone(),
 					color = ink,
@@ -1704,9 +1704,10 @@ private fun JourneyStageSheet(
  * bound to the composition's context.
  */
 @Composable
-private fun formatDuration(duration: Duration, showTotalHours: Boolean): String =
+private fun formatDuration(duration: Duration, showTotalHours: Boolean, inPhrase: Boolean = false): String =
     formatDuration(
         LocalContext.current,
         duration,
-        showTotalHours
+        showTotalHours,
+        inPhrase = inPhrase,
     )

@@ -20,6 +20,8 @@ interface IManualAddViewModel {
         val notes: String = "",
         val isNextButtonEnabled: Boolean = true,
         val isCompleteButtonEnabled: Boolean = false,
+		/** The start plus the length lies ahead of now: not savable, and the form says why. */
+		val endsInFuture: Boolean = false,
         val entryToEdit: FastingLogEntry? = null
 	) {
 		fun end(): Instant? {

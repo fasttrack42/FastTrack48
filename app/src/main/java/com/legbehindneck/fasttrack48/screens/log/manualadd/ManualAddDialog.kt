@@ -66,6 +66,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.toInstant
 import org.koin.compose.viewmodel.koinViewModel
+import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 
 // ---- Golden-ratio / Fibonacci proportion system ---------------------------
@@ -116,6 +117,9 @@ fun ManualAddDialog(
 		onDismissRequest = { dismiss() },
 		sheetState = sheetState,
 	) {
+		// The side inset is per block, not on the column: the DatePicker needs 360dp (seven 48dp
+		// days plus its own 12dp sides) and an inset sheet cut Saturday off on a 360dp screen.
+		val inset = Modifier.padding(horizontal = GapL)
 		Column(
 			modifier = Modifier
 				.align(Alignment.CenterHorizontally)
@@ -123,7 +127,6 @@ fun ManualAddDialog(
 				.fillMaxWidth()
 				.imePadding()
 				.verticalScroll(rememberScrollState())
-				.padding(horizontal = GapL)
 				.padding(bottom = GapXl),
 		) {
 			// Header: title + a golden-emphasis step meter (active segment phi x wider).
@@ -133,12 +136,13 @@ fun ManualAddDialog(
 				),
 				style = MaterialTheme.typography.headlineSmall,
 				fontWeight = FontWeight.Bold,
+				modifier = inset,
 			)
 			Spacer(modifier = Modifier.height(GapM))
 			StepProgress(
 				stepIndex = uiState.currentStep.ordinal,
 				stepCount = ManualAddStep.entries.size,
-				modifier = Modifier.fillMaxWidth(),
+				modifier = inset.fillMaxWidth(),
 			)
 			Spacer(modifier = Modifier.height(GapL))
 
@@ -170,7 +174,7 @@ fun ManualAddDialog(
 
 				ManualAddStep.StartTime -> {
 					Row(
-						modifier = Modifier.fillMaxWidth(),
+						modifier = inset.fillMaxWidth(),
 						horizontalArrangement = Arrangement.Center,
 					) {
 						TimePicker(state = timePickerState)
@@ -187,6 +191,7 @@ fun ManualAddDialog(
 						onMinutesChanged = viewModel::onMinutesChanged,
 						onNotesChanged = viewModel::onNotesChanged,
 						onCalculateFromEnd = { showEndDateTimePicker = true },
+						modifier = inset,
 					)
 				}
 			}
@@ -215,6 +220,7 @@ fun ManualAddDialog(
 							if (viewModel.onAddEntry()) dismiss()
 					}
 				},
+				modifier = inset,
 			)
 		}
 	}
@@ -222,6 +228,7 @@ fun ManualAddDialog(
 	if (showEndDateTimePicker) {
 		val dateTimePickerState = rememberDateTimePickerDialogState()
 		val minStartInstant = uiState.selectedDateTime?.toInstant(TimeZone.currentSystemDefault())
+		val openedAt = remember { Clock.System.now() }
 		DateTimePickerDialog(
 			onDismiss = { showEndDateTimePicker = false },
 			onDateTimeSelected = { instant ->
@@ -231,8 +238,9 @@ fun ManualAddDialog(
 			title = stringResource(R.string.manual_add_set_end_title),
 			finishButton = stringResource(id = R.string.manual_add_set_end_complete),
 			state = dateTimePickerState,
-			initialInstant = uiState.end(),
-			minInstant = minStartInstant
+			initialInstant = uiState.end()?.let { minOf(it, openedAt) },
+			minInstant = minStartInstant,
+			maxInstant = openedAt,
 		)
 	}
 }
@@ -276,9 +284,10 @@ private fun DurationStep(
 	onMinutesChanged: (String) -> Unit,
 	onNotesChanged: (String) -> Unit,
 	onCalculateFromEnd: () -> Unit,
+	modifier: Modifier = Modifier,
 ) {
 	val dateStyle = LocalDateStyle.current
-	Column(modifier = Modifier.fillMaxWidth()) {
+	Column(modifier = modifier.fillMaxWidth()) {
 		// Start summary — tap either row to jump back and edit that step.
 		uiState.selectedDateTime?.let { dateTime ->
 			Text(
@@ -317,6 +326,7 @@ private fun DurationStep(
 				value = uiState.lengthHours,
 				onValueChange = onHoursChanged,
 				label = { Text(stringResource(id = R.string.manual_add_hours_hint)) },
+				isError = uiState.endsInFuture,
 				keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Next),
 				singleLine = true,
 				shape = RoundedCornerShape(RadiusField),
@@ -328,12 +338,22 @@ private fun DurationStep(
 				value = uiState.lengthMinutes,
 				onValueChange = onMinutesChanged,
 				label = { Text(stringResource(id = R.string.manual_add_minutes_hint)) },
+				isError = uiState.endsInFuture,
 				keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Next),
 				singleLine = true,
 				shape = RoundedCornerShape(RadiusField),
 				modifier = Modifier
 					.weight(1f)
 					.heightIn(min = FieldHeight),
+			)
+		}
+
+		if (uiState.endsInFuture) {
+			Spacer(modifier = Modifier.height(GapXs))
+			Text(
+				text = stringResource(id = R.string.manual_add_ends_in_future),
+				style = MaterialTheme.typography.bodySmall,
+				color = MaterialTheme.colorScheme.error,
 			)
 		}
 
@@ -391,9 +411,10 @@ private fun ActionBar(
 	onPrevious: () -> Unit,
 	onCancel: () -> Unit,
 	onNextOrSave: () -> Unit,
+	modifier: Modifier = Modifier,
 ) {
 	Row(
-		modifier = Modifier.fillMaxWidth(),
+		modifier = modifier.fillMaxWidth(),
 		horizontalArrangement = Arrangement.SpaceBetween,
 		verticalAlignment = Alignment.CenterVertically
 	) {

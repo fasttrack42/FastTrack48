@@ -299,8 +299,9 @@ private fun LogStatsHeader(
 
 	// Ketosis and autophagy totals count from fixed-hour onsets, so they are estimates.
 	fun approxHoursStat(hours: Int): String {
+		if (hours == 0) return "0h"
 		val text = formatDuration(context, hours.hours, showTotalHours = showTotalHours, withMinutes = false)
-		return if (hours > 0) resources.getString(R.string.log_approx, text) else text
+		return resources.getString(R.string.log_approx, text)
 	}
 
 	// View mode switch, left-aligned (the "Lifetime stats" label was redundant)

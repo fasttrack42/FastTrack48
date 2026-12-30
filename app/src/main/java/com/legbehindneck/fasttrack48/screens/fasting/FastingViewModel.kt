@@ -238,7 +238,10 @@ class FastingViewModel(
 		} else {
 			// The phase is ahead: frame it as anticipation, not deficit
 			val timeUntil = phaseHours.hours.minus(elapsedTime)
-			timeText = appContext.getString(R.string.phase_time_until, formatDuration(appContext, timeUntil))
+			timeText = appContext.getString(
+				R.string.phase_time_until,
+				formatDuration(appContext, timeUntil, inPhrase = true),
+			)
 			stageState = IFastingViewModel.StageState.StartedInactive
 		}
 

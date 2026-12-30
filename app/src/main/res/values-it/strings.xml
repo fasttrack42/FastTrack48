@@ -86,6 +86,9 @@
 	<string name="fast_ketosis_label">Chetosi</string>
 	<string name="fast_fat_burn_label">Brucia grassi</string>
 	<string name="stage_fasting_title">Digiuno</string>
+	<string name="stage_fasting_rise_description">Il corpo usa l\'ultimo pasto e mette da parte il resto. La combustione dei grassi è in pausa.</string>
+	<string name="stage_fasting_fall_description">La glicemia scende e il fegato comincia a liberare il glucosio che aveva in riserva.</string>
+	<string name="stage_fasting_steady_description">La glicemia è stabile: il fegato la sostiene con le sue riserve di glicogeno.</string>
 	<string name="stage_fasting_description">Il fegato ora produce il suo glucosio, e il grasso comincia a prendere il testimone.</string>
 	<string name="stage_fat_burning_title">Brucia grassi</string>
 	<string name="stage_fat_burning_description">Il grasso sta subentrando come carburante. Una passeggiata accelera il passaggio.</string>
@@ -151,6 +154,7 @@
 	<string name="profile_gender_label">Sesso (per il BMR)</string>
 	<string name="more_options_button_description">Più opzioni</string>
 	<string name="manual_add_calculate_from_end">Calcola dalla fine</string>
+	<string name="manual_add_ends_in_future">Questo digiuno finirebbe nel futuro.</string>
 	<string name="action_settings">Impostazioni</string>
 	<string name="title_activity_settings">Impostazioni</string>
 	<string name="back">Indietro</string>

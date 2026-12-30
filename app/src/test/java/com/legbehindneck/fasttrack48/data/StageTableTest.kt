@@ -41,6 +41,18 @@ class StageTableTest {
 	}
 
 	@Test
+	fun readout_textFollowsTheDialsStagesBeforeFatBurning() {
+		fun textAt(hours: Int) = Stages.stage.last { it.hours <= hours }.description
+		assertEquals(listOf(0, 2, 5, 8, 12), Stages.stage.map { it.hours }.take(5))
+		assertEquals(R.string.stage_fasting_rise_description, textAt(0))
+		assertEquals(R.string.stage_fasting_rise_description, textAt(1))
+		assertEquals(R.string.stage_fasting_fall_description, textAt(2))
+		assertEquals(R.string.stage_fasting_steady_description, textAt(5))
+		assertEquals(R.string.stage_fasting_description, textAt(8))
+		assertEquals(R.string.stage_fasting_description, textAt(11))
+	}
+
+	@Test
 	fun confetti_onlyForFirsts_byDefault() {
 		// Empty logbook: the first fast to reach fat burning celebrates, a shorter one does not.
 		assertTrue(FastingJourney.celebrates(12.hours, null, everyFast = false))

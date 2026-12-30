@@ -82,6 +82,9 @@
 	<string name="fast_ketosis_label">Ketose</string>
 	<string name="fast_fat_burn_label">Vetverbranding</string>
 	<string name="stage_fasting_title">Vasten</string>
+	<string name="stage_fasting_rise_description">Je lichaam draait op je laatste maaltijd en slaat de rest op. De vetverbranding staat op pauze.</string>
+	<string name="stage_fasting_fall_description">Je bloedsuiker daalt en je lever begint opgeslagen glucose vrij te geven.</string>
+	<string name="stage_fasting_steady_description">Je bloedsuiker is stabiel: je lever vult hem aan uit zijn glycogeenvoorraad.</string>
 	<string name="stage_fasting_description">Je lever maakt nu zijn eigen glucose, en vet neemt het langzaam over.</string>
 	<string name="stage_fat_burning_title">Vetverbranding</string>
 	<string name="stage_fat_burning_description">Vet neemt het over als brandstof. Een wandeling versnelt de omslag.</string>
@@ -137,6 +140,7 @@
 	<string name="profile_gender_label">Geslacht (voor BMR)</string>
 	<string name="more_options_button_description">Meer opties</string>
 	<string name="manual_add_calculate_from_end">Bereken vanaf einde</string>
+	<string name="manual_add_ends_in_future">Deze vastenperiode zou in de toekomst eindigen.</string>
 	<string name="action_settings">Instellingen</string>
 	<string name="title_activity_settings">Instellingen</string>
 	<string name="back">Terug</string>

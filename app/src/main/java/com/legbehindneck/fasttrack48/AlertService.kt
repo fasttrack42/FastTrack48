@@ -231,8 +231,13 @@ class AlertService : JobService() {
 			cancelHourlyUpdates(context)
 		}
 
-		/** Cancel the stage alerts only, leaving the ongoing notification's hourly refresh. */
+		/**
+		 * Cancel the stage alerts only, pending and shown, leaving the ongoing notification's
+		 * hourly refresh. A shown one names a stage of a fast that has ended, or whose start
+		 * was corrected.
+		 */
 		fun cancelPhaseAlerts(context: Context) {
+			context.getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_TAG, NOTIFICATION_ID_STAGE)
 			val jobScheduler = context.getSystemService(JobScheduler::class.java)
 			jobScheduler.cancel(JobId.FAT_BURN.id)
 			jobScheduler.cancel(JobId.KETOSIS.id)

@@ -10,6 +10,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -40,6 +41,7 @@ import com.legbehindneck.fasttrack48.screens.settings.exportFasts
 import com.legbehindneck.fasttrack48.screens.settings.readImportResult
 import com.legbehindneck.fasttrack48.screens.settings.registerLogImport
 import com.legbehindneck.fasttrack48.ui.theme.FastTrackTheme
+import com.legbehindneck.fasttrack48.ui.theme.LocalDarkTheme
 import io.github.aakira.napier.Napier
 import org.koin.android.ext.android.inject
 import kotlin.time.ExperimentalTime
@@ -70,8 +72,6 @@ class MainActivity : AppCompatActivity() {
 		super.onCreate(savedInstanceState)
 
 		enableEdgeToEdge()
-		WindowCompat.getInsetsController(window, window.decorView)
-			.isAppearanceLightStatusBars = false
 
 		themeModeState = settings.getThemeMode()
 		dateStyleState = settings.getDateStyle()
@@ -96,6 +96,13 @@ class MainActivity : AppCompatActivity() {
 
 		setContent {
 			FastTrackTheme(themeMode = themeModeState) {
+				// No top bar here: the page itself is behind the status bar, so its icons follow
+				// the app's theme, which can differ from the system's.
+				val darkTheme = LocalDarkTheme.current
+				SideEffect {
+					WindowCompat.getInsetsController(window, window.decorView)
+						.isAppearanceLightStatusBars = !darkTheme
+				}
 				CompositionLocalProvider(LocalDateStyle provides dateStyleState) {
 				MainScreen(
 					onShareClick = { shareRequestState = true },

@@ -85,6 +85,9 @@
 	<string name="fast_ketosis_label">酮症</string>
 	<string name="fast_fat_burn_label">脂肪燃烧</string>
 	<string name="stage_fasting_title">断食</string>
+	<string name="stage_fasting_rise_description">身体正在使用上一餐的能量，并把多余的储存起来。脂肪燃烧暂停。</string>
+	<string name="stage_fasting_fall_description">血糖正在回落，肝脏开始释放储存的葡萄糖。</string>
+	<string name="stage_fasting_steady_description">血糖平稳：肝脏用储存的糖原维持供应。</string>
 	<string name="stage_fasting_description">肝脏正在自己制造葡萄糖，脂肪开始逐步接手。</string>
 	<string name="stage_fat_burning_title">脂肪燃烧</string>
 	<string name="stage_fat_burning_description">脂肪正在接手成为燃料。散散步能加快切换。</string>
@@ -140,6 +143,7 @@
 	<string name="profile_gender_label">性别（用于基础代谢率）</string>
 	<string name="more_options_button_description">更多选项</string>
 	<string name="manual_add_calculate_from_end">从末尾计算</string>
+	<string name="manual_add_ends_in_future">这次断食的结束时间在未来。</string>
 	<string name="action_settings">设置</string>
 	<string name="title_activity_settings">设置</string>
 	<string name="back">后退</string>

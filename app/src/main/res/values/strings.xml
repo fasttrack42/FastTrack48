@@ -166,6 +166,9 @@
 	<string name="fast_fat_burn_label">Fat burn</string>
 
 	<string name="stage_fasting_title">Fasting</string>
+	<string name="stage_fasting_rise_description">Your body is running on your last meal and storing the rest. Fat burning is paused.</string>
+	<string name="stage_fasting_fall_description">Blood sugar is coming down, and your liver is starting to release its stored glucose.</string>
+	<string name="stage_fasting_steady_description">Your blood sugar is steady: your liver feeds it from its glycogen stores.</string>
 	<string name="stage_fasting_description">Your liver is making its own glucose, and fat is starting to take over.</string>
 
 	<string name="stage_fat_burning_title">Fat burning</string>
@@ -256,6 +259,7 @@
 	<string name="profile_gender_label">Sex (for BMR)</string>
 	<string name="more_options_button_description">More options</string>
 	<string name="manual_add_calculate_from_end">Calculate from end</string>
+	<string name="manual_add_ends_in_future">This fast would end in the future.</string>
 	<string name="action_settings">Settings</string>
 	<string name="title_activity_settings">Settings</string>
 	<string name="back">Back</string>

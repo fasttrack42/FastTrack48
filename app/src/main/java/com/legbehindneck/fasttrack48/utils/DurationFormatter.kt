@@ -14,18 +14,22 @@ import kotlin.time.Duration
  * - [showTotalHours]: "60h 30m" instead of days — the dial's toggled format
  * - [withMinutes] = false: hour-granular ("39h", "1d 15h") for surfaces that
  *   refresh hourly (widget, notification) where minutes would mislead
+ * - [inPhrase]: the value goes into a sentence ("Fat burn in …"), where "Just started" does
+ *   not fit, so under a minute reads "<1m"
  */
 fun formatDuration(
 	context: Context,
 	duration: Duration,
 	showTotalHours: Boolean = false,
 	withMinutes: Boolean = true,
+	inPhrase: Boolean = false,
 ): String {
 	val totalMinutes = duration.inWholeMinutes.coerceAtLeast(0)
 	val hours = totalMinutes / 60
 	val minutes = totalMinutes % 60
 	return when {
-		withMinutes && totalMinutes < 1 -> context.getString(R.string.duration_less_than_minute)
+		withMinutes && totalMinutes < 1 ->
+			if (inPhrase) "<1m" else context.getString(R.string.duration_less_than_minute)
 		withMinutes && hours == 0L -> "${minutes}m"
 		// Hour-granular surfaces (notification/widget) in the first hour: "0h" would
 		// mislead, so read it as "<1h" until the first whole hour is reached.

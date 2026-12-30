@@ -85,6 +85,9 @@
 	<string name="fast_ketosis_label">Ketose</string>
 	<string name="fast_fat_burn_label">Fettverbrennung</string>
 	<string name="stage_fasting_title">Fasten</string>
+	<string name="stage_fasting_rise_description">Dein Körper lebt von der letzten Mahlzeit und speichert den Rest. Die Fettverbrennung pausiert.</string>
+	<string name="stage_fasting_fall_description">Der Blutzucker sinkt, und deine Leber beginnt, gespeicherte Glukose freizugeben.</string>
+	<string name="stage_fasting_steady_description">Dein Blutzucker ist stabil: Die Leber speist ihn aus ihren Glykogenvorräten.</string>
 	<string name="stage_fasting_description">Deine Leber stellt jetzt eigene Glukose her, und Fett übernimmt nach und nach.</string>
 	<string name="stage_fat_burning_title">Fettverbrennung</string>
 	<string name="stage_fat_burning_description">Fett übernimmt als Treibstoff. Ein Spaziergang beschleunigt den Wechsel.</string>
@@ -150,6 +153,7 @@
 	<string name="profile_gender_label">Geschlecht (für BMR)</string>
 	<string name="more_options_button_description">Weitere Optionen</string>
 	<string name="manual_add_calculate_from_end">Von Ende berechnen</string>
+	<string name="manual_add_ends_in_future">Dieses Fasten würde in der Zukunft enden.</string>
 	<string name="action_settings">Einstellungen</string>
 	<string name="title_activity_settings">Einstellungen</string>
 	<string name="back">Zurück</string>

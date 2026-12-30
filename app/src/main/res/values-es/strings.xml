@@ -93,6 +93,9 @@
 	<string name="fast_fat_burn_label">Quema de grasa</string>
 
 	<string name="stage_fasting_title">Ayuno</string>
+	<string name="stage_fasting_rise_description">Tu cuerpo funciona con la última comida y guarda el resto. La quema de grasa está en pausa.</string>
+	<string name="stage_fasting_fall_description">El azúcar en sangre baja y tu hígado empieza a liberar la glucosa que tenía guardada.</string>
+	<string name="stage_fasting_steady_description">Tu azúcar en sangre está estable: el hígado la mantiene con sus reservas de glucógeno.</string>
 	<string name="stage_fasting_description">Tu hígado ya fabrica su propia glucosa y la grasa empieza a tomar el relevo.</string>
 	<string name="stage_fat_burning_title">Quema de grasa</string>
 	<string name="stage_fat_burning_description">La grasa toma el relevo como combustible. Un paseo acelera el cambio.</string>
@@ -159,6 +162,7 @@
 	<string name="profile_gender_label">Sexo (para la TMB)</string>
 	<string name="more_options_button_description">Más opciones</string>
 	<string name="manual_add_calculate_from_end">Calcular desde el final</string>
+	<string name="manual_add_ends_in_future">Este ayuno terminaría en el futuro.</string>
 	<string name="action_settings">Ajustes</string>
 	<string name="title_activity_settings">Ajustes</string>
 	<string name="back">Atrás</string>

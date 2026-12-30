@@ -9,19 +9,22 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Instant
 
 class ManualAddViewModel(
-	private val repository: FastingLogRepository
+	private val repository: FastingLogRepository,
+	private val clock: Clock,
 ) : ViewModel(), IManualAddViewModel {
 
 	private val _uiState = MutableStateFlow(IManualAddViewModel.ManualAddUiState())
@@ -69,7 +72,7 @@ class ManualAddViewModel(
 				state.copy(
 					selectedDateTime = selectedDateTime,
 					currentStep = ManualAddStep.SetDuration
-				)
+				).validated()
 			}
 		}
 	}
@@ -79,23 +82,13 @@ class ManualAddViewModel(
 		// the full precision and any preserved length is superseded.
 		exactLength = null
 		val hours = digitsOnly(length, MAX_HOURS_DIGITS)
-		_uiState.update { state ->
-			state.copy(
-				lengthHours = hours,
-				isCompleteButtonEnabled = durationEntered(hours, state.lengthMinutes, state.selectedDateTime),
-			)
-		}
+		_uiState.update { it.copy(lengthHours = hours).validated() }
 	}
 
 	override fun onMinutesChanged(minutes: String) {
 		exactLength = null
 		val mins = digitsOnly(minutes, MAX_MINUTES_DIGITS)
-		_uiState.update { state ->
-			state.copy(
-				lengthMinutes = mins,
-				isCompleteButtonEnabled = durationEntered(state.lengthHours, mins, state.selectedDateTime),
-			)
-		}
+		_uiState.update { it.copy(lengthMinutes = mins).validated() }
 	}
 
 	/**
@@ -106,10 +99,25 @@ class ManualAddViewModel(
 	private fun digitsOnly(text: String, maxDigits: Int): String =
 		text.filter { it in '0'..'9' }.take(maxDigits)
 
-	/** A savable duration is present when the start is set and hours+minutes > 0. */
-	private fun durationEntered(hours: String, minutes: String, start: LocalDateTime?): Boolean {
-		val total = (hours.toLongOrNull() ?: 0).hours + (minutes.toLongOrNull() ?: 0).minutes
-		return start != null && total > Duration.ZERO
+	/** The precise length when there is one (edited entry, end-time calculation), else the fields. */
+	private fun IManualAddViewModel.ManualAddUiState.length(): Duration =
+		exactLength ?: ((lengthHours.toLongOrNull() ?: 0).hours + (lengthMinutes.toLongOrNull() ?: 0).minutes)
+
+	/**
+	 * Savable once the start is set, the length is over zero and the fast is over by now. An
+	 * entry whose times were not touched stays savable: starts are stored as local time, so
+	 * after a flight west a fast just logged can seem to end ahead of now, and its note must
+	 * still be editable.
+	 */
+	private fun IManualAddViewModel.ManualAddUiState.validated(): IManualAddViewModel.ManualAddUiState {
+		val start = selectedDateTime
+		val length = length()
+		if (start == null || length <= Duration.ZERO) {
+			return copy(isCompleteButtonEnabled = false, endsInFuture = false)
+		}
+		val untouched = entryToEdit != null && entryToEdit.start == start && entryToEdit.length == length
+		val future = !untouched && start.toInstant(TimeZone.currentSystemDefault()) + length > clock.now()
+		return copy(isCompleteButtonEnabled = !future, endsInFuture = future)
 	}
 
 	override fun onNotesChanged(notes: String) {
@@ -129,25 +137,19 @@ class ManualAddViewModel(
 				it.copy(
 					lengthHours = duration.inWholeHours.toString(),
 					lengthMinutes = (duration.inWholeMinutes % 60).toString(),
-					isCompleteButtonEnabled = true,
-				)
+				).validated()
 			}
 		}
 	}
 
 	override fun onAddEntry(): Boolean {
-		val currentState = _uiState.value
+		val currentState = _uiState.updateAndGet { it.validated() }
 		val selectedDateTime = currentState.selectedDateTime
 		val entryToEdit = currentState.entryToEdit
 		val notes = currentState.notes.trim()
+		val length = currentState.length()
 
-		// Save the precise length when we have one (edited entry or an end-time
-		// calculation); otherwise build it from the hours + minutes fields.
-		val fieldLength = (currentState.lengthHours.toLongOrNull() ?: 0).hours +
-				(currentState.lengthMinutes.toLongOrNull() ?: 0).minutes
-		val length = exactLength ?: fieldLength
-
-		return if (selectedDateTime != null && length > Duration.ZERO) {
+		return if (selectedDateTime != null && currentState.isCompleteButtonEnabled) {
 			viewModelScope.launch(Dispatchers.IO) {
 				if (entryToEdit != null) {
 					// Update existing entry
@@ -187,9 +189,8 @@ class ManualAddViewModel(
 				lengthHours = entry.length.inWholeHours.toString(),
 				lengthMinutes = (entry.length.inWholeMinutes % 60).toString(),
 				notes = entry.notes,
-				isCompleteButtonEnabled = true,
 				entryToEdit = entry
-			)
+			).validated()
 		}
 	}
 

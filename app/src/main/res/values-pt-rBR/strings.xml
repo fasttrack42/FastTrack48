@@ -85,6 +85,9 @@
 	<string name="fast_ketosis_label">Cetose</string>
 	<string name="fast_fat_burn_label">Queima de gordura</string>
 	<string name="stage_fasting_title">Jejum</string>
+	<string name="stage_fasting_rise_description">Seu corpo usa a última refeição e guarda o resto. A queima de gordura está em pausa.</string>
+	<string name="stage_fasting_fall_description">A glicemia está caindo, e seu fígado começa a liberar a glicose armazenada.</string>
+	<string name="stage_fasting_steady_description">Sua glicemia está estável: o fígado a mantém com as reservas de glicogênio.</string>
 	<string name="stage_fasting_description">Seu fígado agora produz a própria glicose, e a gordura começa a assumir.</string>
 	<string name="stage_fat_burning_title">Queima de gordura</string>
 	<string name="stage_fat_burning_description">A gordura está assumindo como combustível. Uma caminhada acelera a virada.</string>
@@ -140,6 +143,7 @@
 	<string name="profile_gender_label">Sexo (para a TMB)</string>
 	<string name="more_options_button_description">Mais opções</string>
 	<string name="manual_add_calculate_from_end">Calcular a partir do fim</string>
+	<string name="manual_add_ends_in_future">Este jejum terminaria no futuro.</string>
 	<string name="action_settings">Configurações</string>
 	<string name="title_activity_settings">Configurações</string>
 	<string name="back">Voltar</string>

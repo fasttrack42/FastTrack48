@@ -168,6 +168,9 @@
 	<string name="fast_fat_burn_label">Combustion des graisses</string>
 
 	<string name="stage_fasting_title">Jeûne</string>
+	<string name="stage_fasting_rise_description">Votre corps utilise le dernier repas et stocke le reste. La combustion des graisses est en pause.</string>
+	<string name="stage_fasting_fall_description">La glycémie redescend, et votre foie commence à libérer le glucose qu’il a stocké.</string>
+	<string name="stage_fasting_steady_description">Votre glycémie est stable : le foie l’alimente avec ses réserves de glycogène.</string>
 	<string name="stage_fasting_description">Votre foie fabrique maintenant son propre glucose, et la graisse prend peu à peu le relais.</string>
 
 	<string name="stage_fat_burning_title">Combustion des graisses</string>
@@ -260,6 +263,7 @@
 	<string name="profile_gender_label">Sexe (pour le MB)</string>
 	<string name="more_options_button_description">Plus d’options</string>
 	<string name="manual_add_calculate_from_end">Calculer à partir de la fin</string>
+	<string name="manual_add_ends_in_future">Ce jeûne se terminerait dans le futur.</string>
 	<string name="action_settings">Paramètres</string>
 	<string name="title_activity_settings">Paramètres</string>
 	<string name="back">Retour</string>
